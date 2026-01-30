@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Security Events | SysUnit Bot</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-gray-900 text-white min-h-screen">
+    <!-- Include navbar -->
+    {% include 'security/staff_navbar.html' %}
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <h1 class="text-3xl font-bold mb-6">
+            <i class="fas fa-history text-blue-500 mr-3"></i>
+            Security Events
+        </h1>
+
+        <div class="bg-gray-800 bg-opacity-50 rounded-xl border border-gray-700 p-6">
+            <table class="min-w-full">
+                <thead>
+                    <tr class="border-b border-gray-700">
+                        <th class="py-3 px-4 text-left">Event</th>
+                        <th class="py-3 px-4 text-left">Severity</th>
+                        <th class="py-3 px-4 text-left">Description</th>
+                        <th class="py-3 px-4 text-left">Time</th>
+                        <th class="py-3 px-4 text-left">Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for event in events %}
+                    <tr class="border-b border-gray-700 hover:bg-gray-800">
+                        <td class="py-3 px-4">{{ event.get_event_type_display }}</td>
+                        <td class="py-3 px-4">
+                            <span
+                                class="px-2 py-1 rounded text-xs {% if event.severity == 'CRITICAL' %}bg-red-900 text-red-400{% elif event.severity == 'HIGH' %}bg-orange-900 text-orange-400{% elif event.severity == 'MEDIUM' %}bg-yellow-900 text-yellow-400{% else %}bg-blue-900 text-blue-400{% endif %}">
+                                {{ event.severity }}
+                            </span>
+                        </td>
+                        <td class="py-3 px-4">{{ event.description }}</td>
+                        <td class="py-3 px-4">{{ event.timestamp|date:"Y-m-d H:i" }}</td>
+                        <td class="py-3 px-4">
+                            {% if event.resolved %}
+                            <span class="text-green-400">Resolved</span>
+                            {% else %}
+                            <span class="text-yellow-400">Pending</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="5" class="py-8 text-center text-gray-500">
+                            No security events found
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+
+</html>

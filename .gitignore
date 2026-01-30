@@ -1,0 +1,47 @@
+﻿# 🚫 NEVER UPLOAD THESE TO GITHUB
+
+# Frontend (TOO LARGE!)
+frontend/
+node_modules/
+.next/
+package-lock.json
+
+# Python
+__pycache__/
+*.pyc
+venv/
+.env
+.env.local
+
+# Database
+db.sqlite3
+*.db
+*.sqlite3
+
+# Django
+staticfiles/
+media/
+*.log
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Large binary files
+*.node
+*.exe
+*.dll
+*.bin
+*.so
+*.dylib
+
+# OS
+.DS_Store
+Thumbs.db
+ehthumbs.db
+
+# Temporary files
+*.tmp
+*.temp

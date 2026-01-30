@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SysUnit Bot | Secure Login</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;500;600&display=swap');
+
+        :root {
+            --primary: #3498db;
+            --secondary: #2c3e50;
+            --accent: #e74c3c;
+            --success: #2ecc71;
+            --dark: #1a1a2e;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+        }
+
+        .cyber-grid {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image:
+                linear-gradient(rgba(52, 152, 219, 0.1) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(52, 152, 219, 0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            z-index: 1;
+        }
+
+        .particles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            z-index: 2;
+        }
+
+        .particle {
+            position: absolute;
+            background: rgba(52, 152, 219, 0.3);
+            border-radius: 50%;
+            animation: float 20s infinite linear;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0) translateX(0);
+            }
+
+            50% {
+                transform: translateY(-100px) translateX(100px);
+            }
+
+            100% {
+                transform: translateY(0) translateX(0);
+            }
+        }
+
+        .cyber-border {
+            position: relative;
+            border: 2px solid transparent;
+            background-clip: padding-box;
+            border-image: linear-gradient(45deg, #3498db, #e74c3c) 1;
+        }
+
+        .logo-text {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(52, 152, 219, 0.7);
+            }
+
+            70% {
+                box-shadow: 0 0 0 10px rgba(52, 152, 219, 0);
+            }
+
+            100% {
+                box-shadow: 0 0 0 0 rgba(52, 152, 219, 0);
+            }
+        }
+
+        .input-glow:focus {
+            box-shadow: 0 0 15px rgba(52, 152, 219, 0.5);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="cyber-grid"></div>
+    <div class="particles" id="particles"></div>
+
+    <div class="container mx-auto px-4 relative z-10">
+        <div class="max-w-md mx-auto">
+            <!-- Logo Header -->
+            <div class="text-center mb-8">
+                <div class="cyber-border inline-block p-6 mb-4 rounded-xl bg-black bg-opacity-90">
+                    <h1 class="logo-text text-4xl text-white mb-2">SYSUNIT BOT</h1>
+                    <div class="flex items-center justify-center space-x-2">
+                        <div class="w-3 h-3 bg-green-500 rounded-full pulse"></div>
+                        <span class="text-green-400 text-sm font-mono">SECURE ACCESS</span>
+                        <div class="w-3 h-3 bg-blue-500 rounded-full animate-pulse"></div>
+                    </div>
+                </div>
+                <p class="text-gray-300 text-sm font-mono">Advanced Security System v2.0</p>
+            </div>
+
+            <!-- Login Card -->
+            <div
+                class="bg-black bg-opacity-90 backdrop-blur-lg rounded-2xl shadow-2xl overflow-hidden border border-gray-800">
+                <div class="p-8">
+                    <div class="flex items-center justify-between mb-6">
+                        <h2 class="text-2xl font-bold text-white">
+                            <i class="fas fa-user-shield text-blue-500 mr-2"></i>
+                            Authentication Required
+                        </h2>
+                        <div class="text-xs font-mono px-3 py-1 bg-blue-900 bg-opacity-50 rounded-full text-blue-300">
+                            <span class="inline-block w-2 h-2 bg-green-500 rounded-full mr-1"></span>
+                            ONLINE
+                        </div>
+                    </div>
+
+                    <form method="post" class="space-y-6">
+                        {% csrf_token %}
+
+                        {% if form.errors %}
+                        <div class="bg-red-900 bg-opacity-50 border border-red-700 rounded-lg p-4">
+                            <div class="flex items-center">
+                                <i class="fas fa-exclamation-triangle text-red-400 mr-3"></i>
+                                <span class="text-red-300">Invalid credentials. Please try again.</span>
+                            </div>
+                        </div>
+                        {% endif %}
+
+                        <!-- Email Input -->
+                        <div>
+                            <label class="block text-sm font-medium text-gray-400 mb-2">
+                                <i class="fas fa-envelope mr-2"></i>
+                                Email Address
+                            </label>
+                            <div class="relative">
+                                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                    <i class="fas fa-user text-blue-500"></i>
+                                </div>
+                                <input type="email" name="username" required
+                                    class="w-full pl-10 pr-4 py-3 bg-gray-900 border border-gray-700 rounded-lg text-white input-glow focus:outline-none focus:border-blue-500 transition duration-300"
+                                    placeholder="admin@sysunit.com">
+                            </div>
+                        </div>
+
+                        <!-- Password Input -->
+                        <div>
+                            <label class="block text-sm font-medium text-gray-400 mb-2">
+                                <i class="fas fa-key mr-2"></i>
+                                Password
+                            </label>
+                            <div class="relative">
+                                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                    <i class="fas fa-lock text-blue-500"></i>
+                                </div>
+                                <input type="password" name="password" required
+                                    class="w-full pl-10 pr-12 py-3 bg-gray-900 border border-gray-700 rounded-lg text-white input-glow focus:outline-none focus:border-blue-500 transition duration-300"
+                                    placeholder="••••••••">
+                                <div class="absolute inset-y-0 right-0 pr-3 flex items-center">
+                                    <button type="button" onclick="togglePassword()"
+                                        class="text-gray-500 hover:text-gray-300">
+                                        <i class="fas fa-eye" id="toggleIcon"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Remember Me & Forgot Password -->
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center">
+                                <input type="checkbox" name="remember" id="remember"
+                                    class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-700 rounded bg-gray-900">
+                                <label for="remember" class="ml-2 block text-sm text-gray-400">
+                                    Remember me
+                                </label>
+                            </div>
+                            <a href="#" class="text-sm text-blue-400 hover:text-blue-300 transition duration-300">
+                                Forgot password?
+                            </a>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <button type="submit"
+                            class="w-full bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white font-bold py-3 px-4 rounded-lg transition-all duration-300 transform hover:-translate-y-1 hover:shadow-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-opacity-50">
+                            <i class="fas fa-sign-in-alt mr-2"></i>
+                            ACCESS SYSTEM
+                        </button>
+                    </form>
+
+                    <!-- Security Status -->
+                    <div class="mt-8 pt-6 border-t border-gray-800">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center space-x-2">
+                                <div class="w-3 h-3 bg-green-500 rounded-full animate-pulse"></div>
+                                <span class="text-sm text-gray-400">System Status:</span>
+                                <span class="text-sm text-green-400 font-bold">SECURE</span>
+                            </div>
+                            <div class="text-xs text-gray-500 font-mono">
+                                Last Login: <span class="text-gray-400">Today 14:30</span>
+                            </div>
+                        </div>
+                        <div class="mt-4 grid grid-cols-3 gap-2">
+                            <div class="text-center p-2 bg-gray-900 bg-opacity-50 rounded">
+                                <div class="text-xs text-gray-400">Encryption</div>
+                                <div class="text-green-400 text-sm font-bold">AES-256</div>
+                            </div>
+                            <div class="text-center p-2 bg-gray-900 bg-opacity-50 rounded">
+                                <div class="text-xs text-gray-400">2FA</div>
+                                <div class="text-blue-400 text-sm font-bold">ENABLED</div>
+                            </div>
+                            <div class="text-center p-2 bg-gray-900 bg-opacity-50 rounded">
+                                <div class="text-xs text-gray-400">Threats</div>
+                                <div class="text-green-400 text-sm font-bold">0 DETECTED</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Footer -->
+                <div class="px-8 py-4 bg-gray-900 bg-opacity-50 border-t border-gray-800">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs text-gray-500 font-mono">
+                            © 2024 SysUnit Bot Security System
+                        </span>
+                        <span class="text-xs text-blue-400 font-mono">
+                            v2.0.1
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- System Info -->
+            <div class="mt-6 text-center">
+                <p class="text-xs text-gray-400 font-mono">
+                    <i class="fas fa-shield-alt mr-1"></i>
+                    Protected by Advanced Security Protocols
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Create animated particles
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            for (let i = 0; i < 50; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                const size = Math.random() * 5 + 1;
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                particle.style.left = `${Math.random() * 100}%`;
+                particle.style.top = `${Math.random() * 100}%`;
+                particle.style.animationDelay = `${Math.random() * 20}s`;
+                particle.style.opacity = Math.random() * 0.5 + 0.1;
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        // Toggle password visibility
+        function togglePassword() {
+            const passwordInput = document.querySelector('input[name="password"]');
+            const toggleIcon = document.getElementById('toggleIcon');
+
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                toggleIcon.className = 'fas fa-eye-slash';
+            } else {
+                passwordInput.type = 'password';
+                toggleIcon.className = 'fas fa-eye';
+            }
+        }
+
+        // Create cyber scan line animation
+        function createScanLine() {
+            const scanLine = document.createElement('div');
+            scanLine.className = 'absolute w-full h-1 bg-gradient-to-r from-transparent via-blue-500 to-transparent';
+            scanLine.style.top = `${Math.random() * 100}%`;
+            scanLine.style.animation = 'scan 3s linear infinite';
+            scanLine.style.opacity = '0.5';
+            document.querySelector('.cyber-border').appendChild(scanLine);
+        }
+
+        // Add CSS for scan animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes scan {
+                0% { transform: translateY(-100%); opacity: 0; }
+                10% { opacity: 1; }
+                90% { opacity: 1; }
+                100% { transform: translateY(100vh); opacity: 0; }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Initialize effects
+        document.addEventListener('DOMContentLoaded', () => {
+            createParticles();
+            setInterval(createScanLine, 3000);
+
+            // Add typing effect to placeholder
+            const emailInput = document.querySelector('input[name="username"]');
+            const placeholderText = "Enter your credentials...";
+            let i = 0;
+
+            function typePlaceholder() {
+                if (i < placeholderText.length) {
+                    emailInput.placeholder = placeholderText.substring(0, i + 1);
+                    i++;
+                    setTimeout(typePlaceholder, 50);
+                }
+            }
+
+            if (!emailInput.value) {
+                setTimeout(typePlaceholder, 1000);
+            }
+        });
+    </script>
+</body>
+
+</html>

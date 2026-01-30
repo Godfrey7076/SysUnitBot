@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register Staff | SysUnit Bot</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-gray-900 text-white min-h-screen flex items-center justify-center">
+    <div class="bg-gray-800 p-8 rounded-lg shadow-lg max-w-md w-full">
+        <h1 class="text-2xl font-bold mb-6 text-center">
+            <i class="fas fa-user-plus text-blue-500 mr-2"></i>
+            Register Staff Member
+        </h1>
+
+        <form method="POST">
+            {% csrf_token %}
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-gray-400 mb-2">Email Address</label>
+                    <input type="email" name="email" required class="w-full bg-gray-700 text-white p-2 rounded">
+                </div>
+                <div>
+                    <label class="block text-gray-400 mb-2">First Name</label>
+                    <input type="text" name="first_name" class="w-full bg-gray-700 text-white p-2 rounded">
+                </div>
+                <div>
+                    <label class="block text-gray-400 mb-2">Last Name</label>
+                    <input type="text" name="last_name" class="w-full bg-gray-700 text-white p-2 rounded">
+                </div>
+                <div>
+                    <label class="block text-gray-400 mb-2">Department</label>
+                    <input type="text" name="department" class="w-full bg-gray-700 text-white p-2 rounded">
+                </div>
+                <div>
+                    <label class="block text-gray-400 mb-2">Job Title</label>
+                    <input type="text" name="job_title" class="w-full bg-gray-700 text-white p-2 rounded">
+                </div>
+                <div>
+                    <label class="block text-gray-400 mb-2">Access Level</label>
+                    <select name="access_level" class="w-full bg-gray-700 text-white p-2 rounded">
+                        <option value="BASIC">Basic Staff</option>
+                        <option value="STAFF">Staff</option>
+                        <option value="MANAGER">Manager</option>
+                        <option value="ADMIN">Administrator</option>
+                    </select>
+                </div>
+                <button type="submit"
+                    class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded">
+                    <i class="fas fa-save mr-2"></i>Register Staff
+                </button>
+            </div>
+        </form>
+
+        <div class="mt-6 text-center">
+            <a href="{% url 'staff_management' %}" class="text-blue-400 hover:text-blue-300">
+                <i class="fas fa-arrow-left mr-2"></i>Back to Staff Management
+            </a>
+        </div>
+    </div>
+</body>
+
+</html>

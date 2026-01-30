@@ -1,0 +1,177 @@
+#!/usr/bin/env python
+"""
+Simple user creation script for Windows (no emojis)
+"""
+
+import os
+import sys
+import django
+
+# Setup Django
+os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'sysunit_core.settings')
+sys.path.append(os.path.dirname(os.path.abspath(__file__)))
+
+try:
+    django.setup()
+except Exception as e:
+    print(f"Error setting up Django: {e}")
+    sys.exit(1)
+
+from security.models import CustomUser
+
+def print_separator():
+    print("\n" + "="*60)
+
+def create_user(email, password, **kwargs):
+    """Create or update a user"""
+    try:
+        # Check if user exists
+        user = CustomUser.objects.filter(email=email).first()
+        
+        if user:
+            # Update existing user
+            for key, value in kwargs.items():
+                setattr(user, key, value)
+            user.set_password(password)
+            user.save()
+            print(f"[UPDATED] {email}")
+            return user
+        else:
+            # Create new user
+            user = CustomUser.objects.create_user(
+                email=email,
+                password=password,
+                **kwargs
+            )
+            print(f"[CREATED] {email}")
+            return user
+            
+    except Exception as e:
+        print(f"[ERROR] {email}: {e}")
+        return None
+
+def main():
+    print_separator()
+    print("SYSUNIT BOT - USER CREATION")
+    print_separator()
+    
+    # Create Admin User
+    admin = create_user(
+        email='admin@sysunit.com',
+        password='admin123',
+        first_name='System',
+        last_name='Administrator',
+        department='IT Security',
+        job_title='Security Administrator',
+        access_level='ADMIN',
+        is_staff=True,
+        is_superuser=True,
+        is_active=True,
+        can_access_pentest=True,
+        can_access_security_logs=True,
+        can_manage_users=True,
+        employee_id='ADMIN-001'
+    )
+    
+    # Create Staff User
+    staff = create_user(
+        email='staff@sysunit.com',
+        password='staff123',
+        first_name='Security',
+        last_name='Analyst',
+        department='Security Operations',
+        job_title='Security Analyst',
+        access_level='STAFF',
+        is_staff=True,
+        is_active=True,
+        can_access_pentest=False,
+        can_access_security_logs=True,
+        can_manage_users=False,
+        employee_id='STAFF-001'
+    )
+    
+    # Create Regular User
+    user = create_user(
+        email='user@sysunit.com',
+        password='user123',
+        first_name='Regular',
+        last_name='User',
+        department='General',
+        job_title='User',
+        access_level='BASIC',
+        is_staff=False,
+        is_active=True,
+        can_access_pentest=False,
+        can_access_security_logs=False,
+        can_manage_users=False,
+        employee_id='USER-001'
+    )
+    
+    # Create Manager User
+    manager = create_user(
+        email='manager@sysunit.com',
+        password='manager123',
+        first_name='Security',
+        last_name='Manager',
+        department='Security Management',
+        job_title='Security Manager',
+        access_level='MANAGER',
+        is_staff=True,
+        is_active=True,
+        can_access_pentest=True,
+        can_access_security_logs=True,
+        can_manage_users=True,
+        employee_id='MGR-001'
+    )
+    
+    print_separator()
+    print("USER CREDENTIALS:")
+    print_separator()
+    print("""
+ADMINISTRATOR
+Email:    admin@sysunit.com
+Password: admin123
+Access:   Full system access
+
+MANAGER
+Email:    manager@sysunit.com  
+Password: manager123
+Access:   Management access
+
+STAFF
+Email:    staff@sysunit.com
+Password: staff123
+Access:   Staff access
+
+REGULAR USER
+Email:    user@sysunit.com
+Password: user123
+Access:   Basic access only
+    """)
+    
+    print_separator()
+    print("ACCESS URLS:")
+    print_separator()
+    print("""
+Main Dashboard:      http://localhost:8000/dashboard/
+Staff Login:         http://localhost:8000/security/staff-login/
+Regular Login:       http://localhost:8000/login/
+Admin Panel:         http://localhost:8000/admin/
+    """)
+    
+    # Verify
+    print_separator()
+    print("DATABASE STATUS:")
+    print_separator()
+    total_users = CustomUser.objects.count()
+    print(f"Total users: {total_users}")
+    
+    for u in CustomUser.objects.all():
+        print(f"\n{u.email}:")
+        print(f"  Name: {u.get_full_name()}")
+        print(f"  Role: {u.get_access_level_display()}")
+        print(f"  Staff: {'Yes' if u.is_staff else 'No'}")
+        print(f"  Active: {'Yes' if u.is_active else 'No'}")
+
+if __name__ == '__main__':
+    main()

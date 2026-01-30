@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SysUnit Bot | Staff Management</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #3498db;
+            --secondary: #2c3e50;
+            --accent: #e74c3c;
+            --success: #2ecc71;
+            --dark: #1a1a2e;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: white;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .management-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(52, 152, 219, 0.2);
+            border-radius: 15px;
+        }
+
+        .status-badge {
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .status-active {
+            background: rgba(46, 204, 113, 0.2);
+            color: #2ecc71;
+        }
+
+        .status-inactive {
+            background: rgba(231, 76, 60, 0.2);
+            color: #e74c3c;
+        }
+
+        .status-locked {
+            background: rgba(243, 156, 18, 0.2);
+            color: #f39c12;
+        }
+
+        .access-level {
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .level-admin {
+            background: rgba(231, 76, 60, 0.2);
+            color: #e74c3c;
+        }
+
+        .level-manager {
+            background: rgba(241, 196, 15, 0.2);
+            color: #f1c40f;
+        }
+
+        .level-staff {
+            background: rgba(155, 89, 182, 0.2);
+            color: #9b59b6;
+        }
+
+        .level-basic {
+            background: rgba(52, 152, 219, 0.2);
+            color: #3498db;
+        }
+
+        .staff-avatar {
+            width: 2.5rem;
+            height: 2.5rem;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid rgba(52, 152, 219, 0.5);
+        }
+    </style>
+</head>
+
+<body class="min-h-screen">
+    <!-- Include navbar from staff dashboard or create one -->
+    {% include 'security/staff_navbar.html' %}
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- Header -->
+        <div class="mb-8">
+            <h2 class="text-3xl font-bold text-white mb-2">
+                <i class="fas fa-users-cog text-blue-500 mr-3"></i>
+                Staff Management
+            </h2>
+            <p class="text-gray-400">Manage staff members, permissions, and access levels</p>
+        </div>
+
+        <!-- Stats -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
+            <div class="management-card p-4">
+                <p class="text-gray-400 text-sm">Total Staff</p>
+                <p class="text-2xl font-bold text-white">{{ total_staff }}</p>
+            </div>
+            <div class="management-card p-4">
+                <p class="text-gray-400 text-sm">Active</p>
+                <p class="text-2xl font-bold text-white">{{ active_staff }}</p>
+            </div>
+            <div class="management-card p-4">
+                <p class="text-gray-400 text-sm">Administrators</p>
+                <p class="text-2xl font-bold text-white">{{ staff_members.filter.access_level='ADMIN'|length }}</p>
+            </div>
+            <div class="management-card p-4">
+                <p class="text-gray-400 text-sm">Locked Accounts</p>
+                <p class="text-2xl font-bold text-white">{{ staff_members.filter.is_locked=True|length }}</p>
+            </div>
+        </div>
+
+        <!-- Actions -->
+        <div class="management-card p-6 mb-8">
+            <h3 class="text-xl font-bold text-white mb-4">
+                <i class="fas fa-user-plus text-green-500 mr-2"></i>
+                Register New Staff
+            </h3>
+            <a href="{% url 'staff_registration' %}"
+                class="inline-flex items-center px-4 py-2 bg-blue-600 hover:bg-blue-700 rounded-lg text-white font-medium">
+                <i class="fas fa-plus mr-2"></i>
+                Add New Staff Member
+            </a>
+        </div>
+
+        <!-- Staff List -->
+        <div class="management-card p-6">
+            <h3 class="text-xl font-bold text-white mb-6">
+                <i class="fas fa-list text-yellow-500 mr-2"></i>
+                Staff Members
+            </h3>
+
+            <div class="overflow-x-auto">
+                <table class="min-w-full">
+                    <thead>
+                        <tr class="border-b border-gray-800">
+                            <th class="py-3 px-4 text-left text-gray-400 font-medium">Staff Member</th>
+                            <th class="py-3 px-4 text-left text-gray-400 font-medium">Department</th>
+                            <th class="py-3 px-4 text-left text-gray-400 font-medium">Access Level</th>
+                            <th class="py-3 px-4 text-left text-gray-400 font-medium">Status</th>
+                            <th class="py-3 px-4 text-left text-gray-400 font-medium">Last Login</th>
+                            <th class="py-3 px-4 text-left text-gray-400 font-medium">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for staff in staff_members %}
+                        <tr class="border-b border-gray-900 hover:bg-gray-800 bg-opacity-50">
+                            <td class="py-3 px-4">
+                                <div class="flex items-center">
+                                    <!-- UPDATED: Using avatar_url -->
+                                    <img class="staff-avatar mr-3" src="{{ staff.avatar_url }}"
+                                        alt="{{ staff.display_name|default:staff.email }}">
+                                    <div>
+                                        <p class="text-white text-sm font-medium">{{ staff.email }}</p>
+                                        <p class="text-gray-500 text-xs">{{ staff.get_full_name|default:"No name set" }}
+                                        </p>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="py-3 px-4 text-gray-400 text-sm">{{ staff.department|default:"—" }}</td>
+                            <td class="py-3 px-4">
+                                <span class="access-level level-{{ staff.access_level|lower }}">
+                                    {{ staff.get_access_level_display }}
+                                </span>
+                            </td>
+                            <td class="py-3 px-4">
+                                {% if staff.is_locked %}
+                                <span class="status-badge status-locked">LOCKED</span>
+                                {% elif staff.is_active %}
+                                <span class="status-badge status-active">ACTIVE</span>
+                                {% else %}
+                                <span class="status-badge status-inactive">INACTIVE</span>
+                                {% endif %}
+                            </td>
+                            <td class="py-3 px-4 text-gray-400 text-sm">
+                                {{ staff.last_login|date:"M d, H:i"|default:"Never" }}
+                            </td>
+                            <td class="py-3 px-4">
+                                <div class="flex space-x-2">
+                                    <form method="POST" action="{% url 'staff_management' %}" class="inline">
+                                        {% csrf_token %}
+                                        <input type="hidden" name="user_id" value="{{ staff.id }}">
+
+                                        {% if staff.is_active %}
+                                        <button type="submit" name="action" value="deactivate"
+                                            class="text-xs px-3 py-1 bg-red-600 hover:bg-red-700 rounded text-white">
+                                            Deactivate
+                                        </button>
+                                        {% else %}
+                                        <button type="submit" name="action" value="activate"
+                                            class="text-xs px-3 py-1 bg-green-600 hover:bg-green-700 rounded text-white">
+                                            Activate
+                                        </button>
+                                        {% endif %}
+
+                                        <button type="submit" name="action" value="reset_password"
+                                            class="text-xs px-3 py-1 bg-blue-600 hover:bg-blue-700 rounded text-white">
+                                            Reset Password
+                                        </button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="6" class="py-8 text-center text-gray-500">
+                                <i class="fas fa-users text-3xl mb-2"></i>
+                                <p>No staff members found</p>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

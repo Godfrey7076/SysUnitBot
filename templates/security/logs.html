@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Logs | SysUnit Bot</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-gray-900 text-white min-h-screen">
+    <!-- Include navbar -->
+    {% include 'security/staff_navbar.html' %}
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <h1 class="text-3xl font-bold mb-6">
+            <i class="fas fa-sign-in-alt text-blue-500 mr-3"></i>
+            Login Logs
+        </h1>
+
+        <div class="bg-gray-800 bg-opacity-50 rounded-xl border border-gray-700 p-6">
+            <table class="min-w-full">
+                <thead>
+                    <tr class="border-b border-gray-700">
+                        <th class="py-3 px-4 text-left">User</th>
+                        <th class="py-3 px-4 text-left">IP Address</th>
+                        <th class="py-3 px-4 text-left">Status</th>
+                        <th class="py-3 px-4 text-left">Time</th>
+                        <th class="py-3 px-4 text-left">Reason</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for log in logs %}
+                    <tr class="border-b border-gray-700 hover:bg-gray-800">
+                        <td class="py-3 px-4">{{ log.user.email|default:"Unknown" }}</td>
+                        <td class="py-3 px-4">{{ log.ip_address }}</td>
+                        <td class="py-3 px-4">
+                            {% if log.success %}
+                            <span class="text-green-400">Success</span>
+                            {% else %}
+                            <span class="text-red-400">Failed</span>
+                            {% endif %}
+                        </td>
+                        <td class="py-3 px-4">{{ log.login_time|date:"Y-m-d H:i:s" }}</td>
+                        <td class="py-3 px-4">{{ log.failure_reason|default:"-" }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="5" class="py-8 text-center text-gray-500">
+                            No login logs found
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+
+</html>

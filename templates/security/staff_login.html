@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SysUnit Bot | Staff Login</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #3498db;
+            --secondary: #2c3e50;
+            --accent: #e74c3c;
+            --success: #2ecc71;
+            --dark: #1a1a2e;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .login-container {
+            display: flex;
+            width: 900px;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(52, 152, 219, 0.2);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .login-sidebar {
+            flex: 1;
+            background: linear-gradient(135deg, rgba(52, 152, 219, 0.1), rgba(41, 128, 185, 0.1));
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .login-form {
+            flex: 1;
+            padding: 40px;
+        }
+
+        .cyber-input {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            color: white;
+            padding: 12px 16px;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .cyber-input:focus {
+            outline: none;
+            border-color: #3498db;
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+            background: rgba(255, 255, 255, 0.12);
+        }
+
+        .cyber-btn {
+            background: linear-gradient(45deg, #3498db, #2980b9);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .cyber-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(52, 152, 219, 0.3);
+        }
+
+        .alert {
+            padding: 12px 16px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 4px solid;
+        }
+
+        .alert-error {
+            background: rgba(231, 76, 60, 0.1);
+            border-color: #e74c3c;
+            color: #e74c3c;
+        }
+
+        .alert-success {
+            background: rgba(46, 204, 113, 0.1);
+            border-color: #2ecc71;
+            color: #2ecc71;
+        }
+
+        .permission-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            margin: 2px;
+            background: rgba(52, 152, 219, 0.2);
+            color: #3498db;
+            border: 1px solid rgba(52, 152, 219, 0.3);
+        }
+
+        .staff-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid rgba(52, 152, 219, 0.5);
+            margin: 0 auto 20px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="login-container">
+        <!-- Left Sidebar -->
+        <div class="login-sidebar">
+            <div class="text-center mb-8">
+                <!-- Staff avatar display -->
+                <img src="https://ui-avatars.com/api/?name=Staff+Portal&background=3498db&color=fff&size=80&bold=true"
+                    alt="Staff Portal" class="staff-avatar">
+                <h1 class="text-3xl font-bold text-white mb-2">Staff Portal</h1>
+                <p class="text-gray-300">SysUnit Bot Security System</p>
+            </div>
+
+            <div class="mt-8">
+                <h3 class="text-lg font-semibold text-white mb-4">
+                    <i class="fas fa-shield-alt mr-2"></i>Staff Access Levels
+                </h3>
+                <div class="space-y-3">
+                    <div class="flex items-center">
+                        <span class="permission-badge">Basic Staff</span>
+                        <span class="text-gray-400 text-sm ml-2">Dashboard access only</span>
+                    </div>
+                    <div class="flex items-center">
+                        <span class="permission-badge">Security Analyst</span>
+                        <span class="text-gray-400 text-sm ml-2">+ Security logs</span>
+                    </div>
+                    <div class="flex items-center">
+                        <span class="permission-badge">Penetration Tester</span>
+                        <span class="text-gray-400 text-sm ml-2">+ Testing tools</span>
+                    </div>
+                    <div class="flex items-center">
+                        <span class="permission-badge">Administrator</span>
+                        <span class="text-gray-400 text-sm ml-2">Full system access</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-8">
+                <h3 class="text-lg font-semibold text-white mb-4">
+                    <i class="fas fa-exclamation-triangle mr-2"></i>Security Notice
+                </h3>
+                <p class="text-gray-400 text-sm">
+                    This portal is for authorized staff only. All access attempts are logged and monitored.
+                    Unauthorized access will result in immediate account suspension and legal action.
+                </p>
+            </div>
+        </div>
+
+        <!-- Right Form -->
+        <div class="login-form">
+            <!-- Messages -->
+            {% if messages %}
+            {% for message in messages %}
+            <div class="alert {% if message.tags == 'error' %}alert-error{% else %}alert-success{% endif %}">
+                <i
+                    class="fas {% if message.tags == 'error' %}fa-exclamation-circle{% else %}fa-check-circle{% endif %} mr-2"></i>
+                {{ message }}
+            </div>
+            {% endfor %}
+            {% endif %}
+
+            <!-- Login Form -->
+            <form method="POST" action="{% url 'staff_login' %}">
+                {% csrf_token %}
+
+                <div class="mb-6">
+                    <label class="block text-gray-400 text-sm font-medium mb-2" for="email">
+                        <i class="fas fa-envelope mr-2"></i>Staff Email
+                    </label>
+                    <input type="email" id="email" name="email" class="cyber-input" placeholder="staff@sysunit.com"
+                        required autofocus>
+                </div>
+
+                <div class="mb-6">
+                    <label class="block text-gray-400 text-sm font-medium mb-2" for="password">
+                        <i class="fas fa-lock mr-2"></i>Password
+                    </label>
+                    <input type="password" id="password" name="password" class="cyber-input" placeholder="••••••••"
+                        required>
+                </div>
+
+                <div class="mb-6 flex items-center">
+                    <input type="checkbox" id="remember" name="remember" class="mr-2">
+                    <label for="remember" class="text-gray-400 text-sm">
+                        Remember this device (30 days)
+                    </label>
+                </div>
+
+                <button type="submit" class="cyber-btn mb-4">
+                    <i class="fas fa-sign-in-alt mr-2"></i>Login to Staff Portal
+                </button>
+
+                <div class="text-center mb-6">
+                    <a href="#" class="text-blue-400 hover:text-blue-300 text-sm">
+                        <i class="fas fa-key mr-1"></i>Forgot Password?
+                    </a>
+                </div>
+
+                <div class="border-t border-gray-800 pt-6">
+                    <div class="text-center">
+                        <p class="text-gray-500 text-sm mb-2">Need different access?</p>
+                        <div class="flex justify-center space-x-4">
+                            <a href="{% url 'login' %}" class="text-blue-400 hover:text-blue-300 text-sm">
+                                <i class="fas fa-user mr-1"></i>User Login
+                            </a>
+                            <a href="/admin/" class="text-purple-400 hover:text-purple-300 text-sm">
+                                <i class="fas fa-cog mr-1"></i>Admin Panel
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </form>
+
+            <!-- Quick Access Demo -->
+            <div class="mt-8 p-4 bg-gray-800 bg-opacity-50 rounded-lg">
+                <h4 class="text-sm font-medium text-gray-300 mb-2">
+                    <i class="fas fa-flask mr-2"></i>Demo Access (Development Only)
+                </h4>
+                <div class="grid grid-cols-2 gap-2 text-xs">
+                    <div>
+                        <span class="text-gray-400">Staff:</span>
+                        <div class="text-blue-400">staff@sysunit.com</div>
+                        <div class="text-gray-500">staff123</div>
+                    </div>
+                    <div>
+                        <span class="text-gray-400">Manager:</span>
+                        <div class="text-blue-400">manager@sysunit.com</div>
+                        <div class="text-gray-500">manager123</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Auto-focus on email field
+        document.getElementById('email').focus();
+
+        // Form validation
+        document.querySelector('form').addEventListener('submit', function (e) {
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+
+            if (!email || !password) {
+                e.preventDefault();
+                alert('Please fill in all fields');
+            }
+        });
+    </script>
+</body>
+
+</html>
